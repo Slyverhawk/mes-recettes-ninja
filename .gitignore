@@ -1,0 +1,6 @@
+.tools/
+research/pages/
+research/extracted/
+node_modules/
+test-results/
+*.zip
