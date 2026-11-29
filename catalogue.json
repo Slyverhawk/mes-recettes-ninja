@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026.11.28.3",
+  "version": "2026.11.29.4",
   "updatedOn": "2026-11-28",
   "recipes": [
     {
@@ -438,7 +438,7 @@
       "rest": "0 min",
       "traditional": "Couper le poulet en tranches épaisses. Le faire dorer au wok avec l’huile.\nAjouter fécule, gingembre, miel et ail ; mélanger.\nVerser l’eau et le demi-cube ; cuire en remuant jusqu’à sauce épaissie et poulet à 74 °C à cœur.\nAjouter la mangue coupée et la coriandre, réchauffer puis servir.",
       "ninja": "Adaptation AF400EUCP proposée, non testée : AIR FRY, 190 °C, environ 10 à 12 min pour des morceaux de 2 à 3 cm, en une couche ; remuer à mi-cuisson. Atteindre 74 °C à cœur. Préparer la sauce au wok sans le poulet, puis réunir avec le poulet cuit, la mangue et la coriandre. Ne pas verser la sauce dans les tiroirs.",
-      "cooking": "Sans Ninja",
+      "cooking": "Mixte",
       "author": "Chouchie / Miam Chouchie (source de remplacement)",
       "checkedOn": "2026-11-28",
       "issues": "",

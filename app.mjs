@@ -4,7 +4,7 @@ const el=(tag,text='',className='')=>{const e=document.createElement(tag);e.text
 const button=(text,fn,alt=true)=>{const e=el('button',text,alt?'alt':'');e.type='button';e.onclick=fn;return e;};
 const lines=s=>String(s||'').split('\n').filter(Boolean);
 const safeHttp=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}};
-let catalogue,original,state,editing=null,importDraft=null,registration,offlineReady=false,storage,unsaved=false;
+let catalogue,original,state,editing=null,importDraft=null,registration,offlineReady=false,storage,unsaved=false,updateRequested=false,reloadPending=false;
 let data=[],fieldConflicts=[];
 const openIds=new Set();
 function message(text){$('status').textContent=text;}
@@ -83,7 +83,11 @@ async function setupPwa(){
  if(!('serviceWorker'in navigator)||!isSecureContext){$('web-state').textContent='Consultation web · installation et hors connexion nécessitent HTTPS.';return;}
  try{
   const previouslyControlled=Boolean(navigator.serviceWorker.controller);let reloading=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(previouslyControlled&&!reloading){reloading=true;location.reload();}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+   if(!(previouslyControlled||updateRequested)||reloading)return;
+   if(unsaved||!$('editor').hidden){reloadPending=true;$('update-now').hidden=false;message('La nouvelle version est disponible. Enregistre ou exporte tes changements avant de la charger.');return;}
+   reloading=true;location.reload();
+  });
   registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
   const offer=()=>{if(registration.waiting){$('update-now').hidden=false;message('Une nouvelle version est prête. Tes données personnelles seront conservées.');}};
   offer();registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed')offer();});});
@@ -110,7 +114,12 @@ async function start(){
   $('file').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>10*1024*1024)throw Error('Fichier trop volumineux (maximum 10 Mo).');const input=JSON.parse(await file.text());importDraft=input;const proposed=importBackup(state,input,catalogue.recipes,original);$('import-summary').textContent=`${proposed.pending.length-state.pending.length} comparaison(s) supplémentaire(s), ${Object.keys(proposed.custom).length-Object.keys(state.custom).length} nouvelle(s) recette(s) personnelle(s).`;if(!$('import-dialog').open)$('import-dialog').showModal();}catch(error){message('Import impossible : '+error.message);}finally{e.target.value='';}};
   $('cancel-import').onclick=()=>{importDraft=null;$('import-dialog').close();};
   $('confirm-import').onclick=()=>{try{mutate(s=>{const next=importBackup(s,importDraft,catalogue.recipes,original);Object.assign(s,next);});$('import-dialog').close();importDraft=null;$('data-panel').hidden=false;message('Sauvegarde fusionnée. Les différences sont à examiner dans « Mes données ».');}catch(error){message('Import impossible : '+error.message);}};
-  $('update-now').onclick=()=>{if(!$('editor').hidden){message('Enregistre ou annule d’abord la modification en cours, puis lance la mise à jour.');return;}registration?.waiting?.postMessage({type:'SKIP_WAITING'});};
+  $('update-now').onclick=()=>{
+   if(!$('editor').hidden){message('Enregistre ou annule d’abord la modification en cours, puis lance la mise à jour.');return;}
+   if(unsaved){message('Exporte tes changements en mémoire avant la mise à jour : le stockage local est indisponible.');return;}
+   if(reloadPending||!registration?.waiting){location.reload();return;}
+   updateRequested=true;registration.waiting.postMessage({type:'SKIP_WAITING'});
+  };
   let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true;}};
   window.addEventListener('appinstalled',()=>{$('install').hidden=true;message('Application installée. Retrouve-la sur l’écran d’accueil.');});
   window.addEventListener('online',connectionState);window.addEventListener('offline',connectionState);

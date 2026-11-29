@@ -1,5 +1,5 @@
 // Généré par tools/release.mjs. Une version de cache = un ensemble cohérent de fichiers.
-const RELEASE='7b7460a30937358b';
+const RELEASE='a9659b872f796e5b';
 const PREFIX='mes-recettes-ninja:'+self.registration.scope+':';
 const CACHE=PREFIX+RELEASE;
 const FILES=['./','./index.html','./app.css','./app.mjs','./storage.mjs','./catalogue.json','./legacy-catalogue.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./illustration.svg'];
