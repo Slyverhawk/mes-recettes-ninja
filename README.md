@@ -4,7 +4,7 @@ PWA personnelle en français, reprise du livre HTML V1.4 : **48 identifiants con
 
 ## Publication gratuite (GitHub Pages)
 
-Le dépôt public est `Slyverhawk/mes-recettes-ninja`. GitHub Pages doit être configuré dans **Settings → Pages → Deploy from a branch → main → /(root)**. Adresse : **https://slyverhawk.github.io/mes-recettes-ninja/**. L’état de publication et sa vérification sont consignés dans `VALIDATION.md`.
+Le dépôt public est `Slyverhawk/mes-recettes-ninja`. GitHub Pages est configuré sur **main / racine**, avec HTTPS imposé. Application publiée et vérifiée le **29 novembre 2026** : **https://slyverhawk.github.io/mes-recettes-ninja/**. Les résultats et les limites des tests sont consignés dans `VALIDATION.md`.
 
 Sur Android : ouvrir l’adresse dans **Chrome** avec Internet, attendre **Livre prêt hors connexion**, puis utiliser **⋮ → Ajouter à l’écran d’accueil → Installer**. Le libellé varie selon la version de Chrome. Le livre et ses illustrations sont ensuite disponibles hors connexion.
 
@@ -24,7 +24,7 @@ Si le stockage est plein ou refusé, un message demande d’exporter avant de fe
 
 ## État du catalogue et droits
 
-Voir `RAPPORT_SOURCES.md` pour le bilan par fiche, les consultations, les variantes et les éventuels blocages. Les deux articles sont distingués des recettes. Les estimations de temps et de portions sont identifiées. Les quantités « au goût » ou de couverture ne sont pas remplacées par des chiffres inventés.
+**46 recettes complètes et 2 articles** : planning vérifié, article sur l’avoine à compléter car la source reste inaccessible. Plusieurs recettes utilisent une source de remplacement explicitement indiquée ; elles ne sont pas présentées comme les recettes originales introuvables. Voir `RAPPORT_SOURCES.md` pour le bilan par fiche, les consultations, les variantes et les blocages. Les estimations de temps et de portions sont identifiées. Les quantités « au goût » ou de couverture ne sont pas remplacées par des chiffres inventés.
 
 Les adaptations AF400EUCP sont **indicatives et non testées en cuisine**. Le modèle à deux tiroirs n’est pas un autocuiseur : sauces, riz, lentilles et soupes se préparent généralement en casserole ou au wok. Contrôler la cuisson à cœur et fractionner en plusieurs petits plats ou fournées.
 

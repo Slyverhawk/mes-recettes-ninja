@@ -83,6 +83,7 @@ async function setupPwa(){
  if(!('serviceWorker'in navigator)||!isSecureContext){$('web-state').textContent='Consultation web · installation et hors connexion nécessitent HTTPS.';return;}
  try{
   const previouslyControlled=Boolean(navigator.serviceWorker.controller);let reloading=false;
+  // Un clic de mise à jour doit aussi recharger un premier onglet ouvert sans contrôleur.
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
    if(!(previouslyControlled||updateRequested)||reloading)return;
    if(unsaved||!$('editor').hidden){reloadPending=true;$('update-now').hidden=false;message('La nouvelle version est disponible. Enregistre ou exporte tes changements avant de la charger.');return;}
