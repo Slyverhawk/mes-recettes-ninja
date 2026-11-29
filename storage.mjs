@@ -21,8 +21,15 @@ export function migrateLegacy(s,rows,catalogue,original,label='Ancienne sauvegar
  if(!Array.isArray(rows)||!rows.every(validRecipe))throw Error('Ancienne sauvegarde invalide.');
  const cat=new Map(catalogue.map(r=>[r.id,r])),old=new Map(original.map(r=>[r.id,r]));
  for(const r of rows){
-  if(!cat.has(r.id)) {if(!s.custom[r.id])s.custom[r.id]=copy(r);else if(!same(s.custom[r.id],r))propose(s,r,label);}
-  else if(FIELDS.some(k=>Object.hasOwn(r,k)&&!same(r[k],old.get(r.id)?.[k])&&!same(r[k],cat.get(r.id)?.[k])))propose(s,r,label);
+  const previous=old.get(r.id),published=cat.get(r.id),candidate=copy(published||r);
+  const changes=FIELDS.filter(k=>Object.hasOwn(r,k)&&!same(r[k],previous?.[k])&&!same(r[k],published?.[k]));
+  for(const field of changes)candidate[field]=copy(r[field]);
+  if(['mode','temp','time'].some(k=>Object.hasOwn(r,k)&&!same(r[k],previous?.[k]))){
+   candidate.ninja='Réglages de la sauvegarde ancienne : '+(r.mode||'mode non précisé')+' · '+(r.temp?r.temp+' °C':'température non renseignée')+' · '+(r.time?r.time+' min':'durée non renseignée')+'.\nRéglage personnel à vérifier avec les conseils de sécurité et de quantité de la fiche publiée.';
+   changes.push('ninja');
+  }
+  if(!published){if(!s.custom[r.id])s.custom[r.id]=candidate;else if(!same(s.custom[r.id],candidate))propose(s,candidate,label);}
+  else if(changes.length)propose(s,candidate,label);
  }
  // Les absences d'une ancienne liste ne prouvent pas une suppression volontaire.
  return s;
@@ -90,7 +97,7 @@ export function importBackup(s,input,catalogue,original){
  for(const [id,checks]of Object.entries(incoming.checks))draft.checks[id]={...checks,...draft.checks[id]};
  return draft;
 }
-export const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').toLocaleLowerCase('fr');
+export const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/œ/g,'oe').replace(/æ/g,'ae');
 export function searchRows(rows,{query='',category='',cooking='',kind='',quality=''}={}){
  const terms=norm(query).split(/[\s,;]+/).filter(Boolean);
  return rows.filter(r=>(!category||r.category===category)&&(!cooking||r.cooking===cooking)&&(!kind||r.kind===kind)&&(!quality||r.quality===quality)&&terms.every(t=>norm(r.name+' '+r.ingredients+' '+r.category).includes(t))).sort((a,b)=>a.name.localeCompare(b.name,'fr',{sensitivity:'base'}));
