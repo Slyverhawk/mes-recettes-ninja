@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 const catalogue=JSON.parse(await fs.readFile('catalogue.json','utf8'));
-const styles={fr:'fries',nu:'nuggets',ai:'fish',ep:'eggs',link1:'roast',link2:'toast',link3:'tataki',link4:'chicken',link5:'vegetables',link6:'wok',link7:'curry',link8:'rice',link9:'quiche',link10:'gratin',link11:'soup',link12:'pork',link13:'mango',link14:'tartare',link15:'pasta',link16:'guacamole',link17:'mince',link18:'fritters',link19:'eggsred',link20:'samosa',link21:'lasagne',link22:'lentilsausage',link23:'cauliflower',link24:'oats',link25:'pastry',link26:'chicken',link27:'cookies',link28:'planning',link29:'salad',link30:'rice',link31:'tea',link32:'pizza',link33:'tomato',link34:'pasta',link35:'dressing',link36:'samosa',link37:'sprouts',link38:'boudin',link39:'wrap',link40:'gratin',link41:'curry',link42:'dressing',link43:'soup',link44:'rice'};
+const styles={fr:'fries',nu:'nuggets',ai:'fish',ep:'eggs',link1:'roast',link2:'toast',link3:'tataki',link4:'chicken',link5:'vegetables',link6:'wok',link7:'curry',link8:'rice',link9:'quiche',link10:'gratin',link11:'soup',link12:'pork',link13:'mango',link14:'tartare',link15:'pasta',link16:'guacamole',link17:'mince',link18:'fritters',link19:'eggsred',link20:'samosa',link21:'lasagne',link22:'lentilsausage',link23:'cauliflower',link24:'oats',link25:'pastry',link26:'chicken',link27:'cookies',link28:'planning',link29:'salad',link30:'rice',link31:'tea',link32:'pizza',link33:'tomato',link34:'pasta',link35:'dressing',link36:'samosa',link37:'sprouts',link38:'boudin',link39:'wrap',link40:'gratin',link41:'curry',link42:'dressing',link43:'soup',link44:'rice','poulet-entier-pommes-de-terre':'chicken'};
 function svg(r){
  let seed=[...r.id].reduce((a,c)=>a*31+c.charCodeAt(0),3)>>>0;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const shape=styles[r.id],green=['#527c3e','#70964d','#91aa59'],warm=['#ca7d32','#e2a451','#ab5c29'];
@@ -68,4 +68,4 @@ function svg(r){
 for(const r of catalogue.recipes){r.illustration='data:image/svg+xml;base64,'+Buffer.from(svg(r)).toString('base64');r.illustrationCredit='Illustration vectorielle originale créée gratuitement pour Mes recettes Ninja — CC0 1.0.';}
 await fs.writeFile('catalogue.json',JSON.stringify(catalogue,null,2)+'\n');
 await fs.writeFile('illustration.svg',svg({id:'fr',name:'Cuisine maison'}));
-console.log('48 illustrations originales intégrées au catalogue ; aucune image distante.');
+console.log(catalogue.recipes.length+' illustrations originales intégrées au catalogue ; aucune image distante.');

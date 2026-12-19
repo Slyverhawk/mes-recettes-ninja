@@ -1,11 +1,12 @@
-# État des 48 fiches — 2026.11.28.3
+# État des 49 fiches — 2026.12.19.1
 
 Les liens originaux et identifiants sont conservés. Les données ont été consultées sur les pages publiques ou leurs résultats indexés, sans contournement d’accès. Les étapes sont reformulées. Les documents de travail téléchargés ne sont pas republiés.
 
-Bilan : 46 recettes complètes, 0 recette(s) à compléter ; 2 articles dont 1 inaccessible(s).
+Bilan : 47 recettes complètes, 0 recette(s) à compléter ; 2 articles dont 1 inaccessible(s).
 
 | ID | Fiche | État | Consultation et précisions |
 | --- | --- | --- | --- |
+| poulet-entier-pommes-de-terre | Poulet rôti entier et pommes de terre croustillantes | Complète | Recette maison ajoutée le 19 décembre 2026 ; adaptation Ninja indicative et non testée. |
 | fr | Frites de patates douces | Complète | Recette maison conservée. |
 | nu | Nuggets maison | Complète | Proportions complétées depuis la recette officielle Ninja. Variante / lien détaillé : [Recette maison initiale ; proportions complétées d’après Ninja Kitchen](https://www.sharkninja.fr/pepites-de-poulet-avec-trempette-au-miel-et-a-la-moutarde/REC2103EU.html). |
 | ai | [Aiglefin en croûte de parmesan](https://www.iga.ca/fr/recettes/aiglefin_en_croute_de_parmesan) | Complète | Page consultée par le moteur web. |
