@@ -1,11 +1,12 @@
-# État des 49 fiches — 2026.12.19.1
+# État des 50 fiches — 2026.12.19.2
 
 Les liens originaux et identifiants sont conservés. Les données ont été consultées sur les pages publiques ou leurs résultats indexés, sans contournement d’accès. Les étapes sont reformulées. Les documents de travail téléchargés ne sont pas republiés.
 
-Bilan : 47 recettes complètes, 0 recette(s) à compléter ; 2 articles dont 1 inaccessible(s).
+Bilan : 48 recettes complètes, 0 recette(s) à compléter ; 2 articles dont 1 inaccessible(s).
 
 | ID | Fiche | État | Consultation et précisions |
 | --- | --- | --- | --- |
+| pommes-golden-roties-salees | Pommes Golden rôties à la cassonade (salées) | Complète | Recette maison, directement dans le bac du Ninja sans grille ni plat ; cuisson indicative non testée. |
 | poulet-entier-pommes-de-terre | Poulet rôti entier et pommes de terre croustillantes | Complète | Recette maison ajoutée le 19 décembre 2026 ; adaptation Ninja indicative et non testée. |
 | fr | Frites de patates douces | Complète | Recette maison conservée. |
 | nu | Nuggets maison | Complète | Proportions complétées depuis la recette officielle Ninja. Variante / lien détaillé : [Recette maison initiale ; proportions complétées d’après Ninja Kitchen](https://www.sharkninja.fr/pepites-de-poulet-avec-trempette-au-miel-et-a-la-moutarde/REC2103EU.html). |

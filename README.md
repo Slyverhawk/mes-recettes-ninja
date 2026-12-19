@@ -24,11 +24,11 @@ Si le stockage est plein ou refusé, un message demande d’exporter avant de fe
 
 ## État du catalogue et droits
 
-**47 recettes complètes et 2 articles** : planning vérifié, article sur l’avoine à compléter car la source reste inaccessible. Plusieurs recettes utilisent une source de remplacement explicitement indiquée ; elles ne sont pas présentées comme les recettes originales introuvables. Voir `RAPPORT_SOURCES.md` pour le bilan par fiche, les consultations, les variantes et les blocages. Les estimations de temps et de portions sont identifiées. Les quantités « au goût » ou de couverture ne sont pas remplacées par des chiffres inventés.
+**48 recettes complètes et 2 articles** : planning vérifié, article sur l’avoine à compléter car la source reste inaccessible. Plusieurs recettes utilisent une source de remplacement explicitement indiquée ; elles ne sont pas présentées comme les recettes originales introuvables. Voir `RAPPORT_SOURCES.md` pour le bilan par fiche, les consultations, les variantes et les blocages. Les estimations de temps et de portions sont identifiées. Les quantités « au goût » ou de couverture ne sont pas remplacées par des chiffres inventés.
 
 Les adaptations AF400EUCP sont **indicatives et non testées en cuisine**. Le modèle à deux tiroirs n’est pas un autocuiseur : sauces, riz, lentilles et soupes se préparent généralement en casserole ou au wok. Contrôler la cuisson à cœur et fractionner en plusieurs petits plats ou fournées.
 
-Les 49 illustrations SVG sont originales, gratuites, intégrées au catalogue et disponibles hors connexion. Elles ne sont pas les photos des recettes sources. Voir `ILLUSTRATIONS.md` pour la mise à disposition CC0. Les droits des auteurs sur les recettes et photos originales sont préservés ; leurs photos ne sont pas copiées.
+Les 50 illustrations SVG sont originales, gratuites, intégrées au catalogue et disponibles hors connexion. Elles ne sont pas les photos des recettes sources. Voir `ILLUSTRATIONS.md` pour la mise à disposition CC0. Les droits des auteurs sur les recettes et photos originales sont préservés ; leurs photos ne sont pas copiées.
 
 ## Développement et mises à jour
 

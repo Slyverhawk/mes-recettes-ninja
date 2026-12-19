@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 const catalogue=JSON.parse(await fs.readFile('catalogue.json','utf8'));
-const styles={fr:'fries',nu:'nuggets',ai:'fish',ep:'eggs',link1:'roast',link2:'toast',link3:'tataki',link4:'chicken',link5:'vegetables',link6:'wok',link7:'curry',link8:'rice',link9:'quiche',link10:'gratin',link11:'soup',link12:'pork',link13:'mango',link14:'tartare',link15:'pasta',link16:'guacamole',link17:'mince',link18:'fritters',link19:'eggsred',link20:'samosa',link21:'lasagne',link22:'lentilsausage',link23:'cauliflower',link24:'oats',link25:'pastry',link26:'chicken',link27:'cookies',link28:'planning',link29:'salad',link30:'rice',link31:'tea',link32:'pizza',link33:'tomato',link34:'pasta',link35:'dressing',link36:'samosa',link37:'sprouts',link38:'boudin',link39:'wrap',link40:'gratin',link41:'curry',link42:'dressing',link43:'soup',link44:'rice','poulet-entier-pommes-de-terre':'chicken'};
+const styles={fr:'fries',nu:'nuggets',ai:'fish',ep:'eggs',link1:'roast',link2:'toast',link3:'tataki',link4:'chicken',link5:'vegetables',link6:'wok',link7:'curry',link8:'rice',link9:'quiche',link10:'gratin',link11:'soup',link12:'pork',link13:'mango',link14:'tartare',link15:'pasta',link16:'guacamole',link17:'mince',link18:'fritters',link19:'eggsred',link20:'samosa',link21:'lasagne',link22:'lentilsausage',link23:'cauliflower',link24:'oats',link25:'pastry',link26:'chicken',link27:'cookies',link28:'planning',link29:'salad',link30:'rice',link31:'tea',link32:'pizza',link33:'tomato',link34:'pasta',link35:'dressing',link36:'samosa',link37:'sprouts',link38:'boudin',link39:'wrap',link40:'gratin',link41:'curry',link42:'dressing',link43:'soup',link44:'rice','poulet-entier-pommes-de-terre':'chicken','pommes-golden-roties-salees':'apples'};
 function svg(r){
  let seed=[...r.id].reduce((a,c)=>a*31+c.charCodeAt(0),3)>>>0;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const shape=styles[r.id],green=['#527c3e','#70964d','#91aa59'],warm=['#ca7d32','#e2a451','#ab5c29'];
@@ -49,6 +49,8 @@ function svg(r){
    food+=ellipse(320,196,137,61,'#9b6339')+ellipse(310,177,129,46,'#b9834d');for(let i=0;i<6;i++)food+=`<path d="M${222+i*37} 156Q${204+i*37} 198 ${226+i*37} 232" stroke="#dec79b" stroke-width="3" fill="none"/>`;
   }else if(shape==='chicken'){
    food+=ellipse(320,193,106,63,'#ac713b')+ellipse(317,178,95,53,'url(#gold)')+ellipse(224,220,38,20,'#bc8446','transform="rotate(-30 224 220)"')+ellipse(414,220,38,20,'#bc8446','transform="rotate(30 414 220)"');for(let i=0;i<11;i++)food+=rect(195+rnd()*249,226+rnd()*26,18,12,'#d99543','rx="4"');
+  }else if(shape==='apples'){
+   for(let j=0;j<12;j++){const x=188+(j%6)*49,y=157+Math.floor(j/6)*61+(j%2)*9;food+=`<path d="M${x-12} ${y+24}Q${x-22} ${y-15} ${x+24} ${y-22}Q${x+38} ${y-5} ${x+14} ${y+23}Q${x} ${y+33} ${x-12} ${y+24}Z" fill="url(#gold)" stroke="#b37c3a" stroke-width="2"/><path d="M${x-4} ${y+19}Q${x+21} ${y+3} ${x+24} ${y-13}" fill="none" stroke="#f0d496" stroke-width="4" stroke-linecap="round"/>`;}
   }else if(shape==='boudin'){
    for(let i=0;i<2;i++)food+=`<path d="M${242+i*120} 163Q${214+i*120} 197 ${249+i*120} 225" stroke="#584238" stroke-width="36" stroke-linecap="round" fill="none"/>`;for(let i=0;i<8;i++)food+=`<path d="M${184+i*33} 239Q${197+i*33} 204 ${218+i*33} 229Z" fill="#daba75" stroke="#b99a52"/>`;
   }else {
