@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 const catalogue=JSON.parse(await fs.readFile('catalogue.json','utf8'));
 const styles={fr:'fries',nu:'nuggets',ai:'fish',ep:'eggs',link1:'roast',link2:'toast',link3:'tataki',link4:'chicken',link5:'vegetables',link6:'wok',link7:'curry',link8:'rice',link9:'quiche',link10:'gratin',link11:'soup',link12:'pork',link13:'mango',link14:'tartare',link15:'pasta',link16:'guacamole',link17:'mince',link18:'fritters',link19:'eggsred',link20:'samosa',link21:'lasagne',link22:'lentilsausage',link23:'cauliflower',link24:'oats',link25:'pastry',link26:'chicken',link27:'cookies',link28:'planning',link29:'salad',link30:'rice',link31:'tea',link32:'pizza',link33:'tomato',link34:'pasta',link35:'dressing',link36:'samosa',link37:'sprouts',link38:'boudin',link39:'wrap',link40:'gratin',link41:'curry',link42:'dressing',link43:'soup',link44:'rice','poulet-entier-pommes-de-terre':'chicken','pommes-golden-roties-salees':'apples'};
+Object.assign(styles,{"chipolatas":"sausages","oeufs-durs":"hardeggs","mini-burgers-paso":"mini-burgers","crepinettes-legumes-sync":"vegetables","palets-legumes-surgeles":"nuggets","pommes-de-terre-dorees":"potatoes","des-poulet-epices-sans-maizena":"nuggets","choux-bruxelles-surgeles":"sprouts","paves-saumon":"salmon","roti-porc-filet":"roast","roti-boeuf-11kg":"roast","paupiettes-dinde":"paupiettes","saumon-legumes-rostis":"salmon","rostis-cordons-bleus":"fritters","courgettes-saucisses-toulouse":"sausages","butternut-brocoli-knacks":"vegetables","escalopes-volaille":"escalopes","escalopes-cotes-porc":"escalopes","nuggets-pere-dodu":"nuggets","roti-saumon-saint-jacques":"salmon","viennoiseries-congelees":"pastry"});
 function svg(r){
  let seed=[...r.id].reduce((a,c)=>a*31+c.charCodeAt(0),3)>>>0;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const shape=styles[r.id],green=['#527c3e','#70964d','#91aa59'],warm=['#ca7d32','#e2a451','#ab5c29'];
@@ -49,6 +50,18 @@ function svg(r){
    food+=ellipse(320,196,137,61,'#9b6339')+ellipse(310,177,129,46,'#b9834d');for(let i=0;i<6;i++)food+=`<path d="M${222+i*37} 156Q${204+i*37} 198 ${226+i*37} 232" stroke="#dec79b" stroke-width="3" fill="none"/>`;
   }else if(shape==='chicken'){
    food+=ellipse(320,193,106,63,'#ac713b')+ellipse(317,178,95,53,'url(#gold)')+ellipse(224,220,38,20,'#bc8446','transform="rotate(-30 224 220)"')+ellipse(414,220,38,20,'#bc8446','transform="rotate(30 414 220)"');for(let i=0;i<11;i++)food+=rect(195+rnd()*249,226+rnd()*26,18,12,'#d99543','rx="4"');
+  }else if(shape==='hardeggs'){
+   for(let i=0;i<6;i++){const x=210+(i%3)*100,y=167+Math.floor(i/3)*66;food+=ellipse(x,y,38,27,'#f9f6e8','stroke="#d6ccb6" stroke-width="2"')+ellipse(x+3,y,18,16,'#e7b53e')+ellipse(x-3,y-5,8,4,'#f4d36a');}
+  }else if(shape==='sausages'){
+   for(let i=0;i<6;i++){const x=192+i*49,y=157+(i%2)*30;food+=`<path d="M${x} ${y}Q${x-12} ${y+43} ${x+24} ${y+73}" fill="none" stroke="#92542e" stroke-width="24" stroke-linecap="round"/><path d="M${x-3} ${y+5}Q${x-9} ${y+38} ${x+19} ${y+68}" fill="none" stroke="#cf9560" stroke-width="7" stroke-linecap="round"/>`;}
+  }else if(shape==='salmon'){
+   for(let i=0;i<4;i++){const x=205+(i%2)*123,y=157+Math.floor(i/2)*58;food+=`<path d="M${x-22} ${y-9}L${x+77} ${y+9}L${x+66} ${y+44}L${x-28} ${y+25}Z" fill="#db916b" stroke="#ac6245" stroke-width="2"/><path d="M${x-14} ${y+2}L${x+65} ${y+17}M${x-18} ${y+13}L${x+62} ${y+29}" stroke="#f4c2a0" stroke-width="4"/>`;}
+  }else if(shape==='mini-burgers'){
+   for(let i=0;i<6;i++){const x=216+(i%3)*101,y=161+Math.floor(i/3)*63;food+=ellipse(x,y+22,36,13,'#c88a42')+rect(x-34,y+10,68,13,'#784a34','rx="6"')+rect(x-33,y+7,66,6,'#719049','rx="3"')+`<path d="M${x-36} ${y+8}Q${x-34} ${y-29} ${x} ${y-24}Q${x+34} ${y-29} ${x+36} ${y+8}Z" fill="url(#gold)" stroke="#b37c3a" stroke-width="2"/>`;for(let j=0;j<5;j++)food+=ellipse(x-13+j*6,y-9+(j%2)*6,2,1,'#f9e6ad');}
+  }else if(shape==='potatoes'){
+   for(let i=0;i<21;i++){const x=191+(i%7)*42,y=155+Math.floor(i/7)*38;food+=rect(x-13,y-8,34,25,'url(#gold)',`rx="7" transform="rotate(${rnd()*55-25} ${x} ${y})" stroke="#b68042" stroke-width="1"`);}
+  }else if(shape==='escalopes'||shape==='paupiettes'){
+   for(let i=0;i<4;i++){const x=239+(i%2)*161,y=167+Math.floor(i/2)*64;food+=ellipse(x,y,shape==='paupiettes'?45:60,28,'url(#gold)','stroke="#a56f3c" stroke-width="2"');for(let j=0;j<3;j++)food+=`<path d="M${x-20+j*20} ${y-18}Q${x-13+j*20} ${y} ${x-25+j*20} ${y+18}" stroke="${shape==='paupiettes'?'#f2dfb6':'#b7773f'}" stroke-width="3" fill="none"/>`;}
   }else if(shape==='apples'){
    for(let j=0;j<12;j++){const x=188+(j%6)*49,y=157+Math.floor(j/6)*61+(j%2)*9;food+=`<path d="M${x-12} ${y+24}Q${x-22} ${y-15} ${x+24} ${y-22}Q${x+38} ${y-5} ${x+14} ${y+23}Q${x} ${y+33} ${x-12} ${y+24}Z" fill="url(#gold)" stroke="#b37c3a" stroke-width="2"/><path d="M${x-4} ${y+19}Q${x+21} ${y+3} ${x+24} ${y-13}" fill="none" stroke="#f0d496" stroke-width="4" stroke-linecap="round"/>`;}
   }else if(shape==='boudin'){
@@ -67,7 +80,7 @@ function svg(r){
  }
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img"><title>${r.name.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f6eedb"/><stop offset="1" stop-color="#ded2ba"/></linearGradient><radialGradient id="plate"><stop stop-color="#fffef7"/><stop offset=".8" stop-color="#fffdf5"/><stop offset="1" stop-color="#d9d3c6"/></radialGradient><linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#e3b965"/><stop offset=".5" stop-color="#d5a050"/><stop offset="1" stop-color="#aa7235"/></linearGradient></defs><path fill="url(#bg)" d="M0 0h640v360H0z"/><path d="M0 295L172 360H0Z" fill="#c6c8b1"/><path d="M520 0L640 35V0Z" fill="#e7ddc6"/><path d="M54 70L94 288M46 72L86 290M62 68L102 286" stroke="#b1aa97" stroke-width="5" stroke-linecap="round"/><path d="M569 103L541 286" stroke="#aea18c" stroke-width="8" stroke-linecap="round"/>${food}</svg>`;
 }
-for(const r of catalogue.recipes){r.illustration='data:image/svg+xml;base64,'+Buffer.from(svg(r)).toString('base64');r.illustrationCredit='Illustration vectorielle originale créée gratuitement pour Mes recettes Ninja — CC0 1.0.';}
+for(const r of catalogue.recipes){if(r.illustration)continue;r.illustration='data:image/svg+xml;base64,'+Buffer.from(svg(r)).toString('base64');r.illustrationCredit='Illustration vectorielle originale créée gratuitement pour Mes recettes Ninja — CC0 1.0.';}
 await fs.writeFile('catalogue.json',JSON.stringify(catalogue,null,2)+'\n');
 await fs.writeFile('illustration.svg',svg({id:'fr',name:'Cuisine maison'}));
 console.log(catalogue.recipes.length+' illustrations originales intégrées au catalogue ; aucune image distante.');
